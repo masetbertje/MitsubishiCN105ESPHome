@@ -1,0 +1,7 @@
+# Airco woonkamer 2 — M5Stack Atom S3 Lite op CN105 (MSZ-HR35VF-familie)
+substitutions:
+  name: "airco-woonkamer-2"
+  friendly_name: "Airco woonkamer 2"
+  clim_name: "Airco woonkamer 2"
+
+<<: !include common.yaml

@@ -1,0 +1,96 @@
+# Gedeelde basis voor alle 5 Maset airco-units (M5Stack Atom S3 Lite + CN105).
+# Per unit een eigen yaml met substitutions; deze file wordt ge-include.
+#
+# Bedrading: Grove-poort Atom S3 Lite -> CN105 van de binnenunit.
+#   Grove GPIO1 = TX, GPIO2 = RX, 5V + GND uit de unit zelf (geen aparte voeding).
+# Kabel: HY2.0(Grove) <-> PAP-05V-S(CN105), kant-en-klaar besteld (lot van 10).
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2025.11.0
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    version: recommended
+  flash_size: 8MB
+
+logger:
+  baud_rate: 0   # UART0 vrijhouden; logging via netwerk
+  level: INFO
+
+api:            # Home Assistant native API (HA ontdekt de unit vanzelf)
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name} Fallback"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+# Elke unit is meteen een BLE-proxy voor HA — 5 stuks verspreid door het huis
+# is gratis dekking voor Bluetooth-sensoren.
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+bluetooth_proxy:
+  active: true
+
+external_components:
+  - source:
+      type: local
+      path: ../components   # de cn105-component uit deze repo (branch maset-aircos)
+
+uart:
+  id: HP_UART
+  baud_rate: 2400
+  tx_pin: GPIO1
+  rx_pin: GPIO2
+
+climate:
+  - platform: cn105
+    name: ${clim_name}
+    id: clim_unit
+    uart_id: HP_UART
+    update_interval: 3500ms
+    debounce_delay: 100ms
+    connection_bootstrap_delay: 24s
+    compressor_frequency_sensor:
+      name: ${clim_name} compressorfrequentie
+    input_power_sensor:
+      name: ${clim_name} opgenomen vermogen
+    kwh_sensor:
+      name: ${clim_name} energie
+    stage_sensor:
+      name: ${clim_name} stage
+    error_code_sensor:
+      name: ${clim_name} foutcode
+    hp_uptime_connection_sensor:
+      name: ${clim_name} verbinding uptime
+      update_interval: 30s
+    # Sturen op een echte kamertemp uit HA (bijv. Hue motion sensor) i.p.v. de
+    # sensor bovenin de unit. Per unit activeren zodra we de sensor-id's kennen:
+    #   remote_temperature_source:
+    #     sensor_id: ${remote_temp_sensor}
+    #   remote_temperature_timeout: 60min
+    supports:
+      mode: [COOL, HEAT, FAN_ONLY, DRY]
+      fan_mode: [AUTO, QUIET, LOW, MEDIUM, HIGH]
+      swing_mode: ["OFF", VERTICAL]
+      dual_setpoint: false
+    visual:
+      min_temperature: 17
+      max_temperature: 28
+      temperature_step:
+        target_temperature: 0.5
+        current_temperature: 0.1

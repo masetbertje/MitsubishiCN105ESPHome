@@ -1,0 +1,7 @@
+# Airco Lucien — M5Stack Atom S3 Lite op CN105 (MSZ-HR35VF-familie)
+substitutions:
+  name: "airco-lucien"
+  friendly_name: "Airco Lucien"
+  clim_name: "Airco Lucien"
+
+<<: !include common.yaml

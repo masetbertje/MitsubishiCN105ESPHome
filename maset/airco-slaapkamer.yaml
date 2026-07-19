@@ -1,0 +1,7 @@
+# Airco slaapkamer — M5Stack Atom S3 Lite op CN105 (MSZ-HR35VF-familie)
+substitutions:
+  name: "airco-slaapkamer"
+  friendly_name: "Airco slaapkamer"
+  clim_name: "Airco slaapkamer"
+
+<<: !include common.yaml
