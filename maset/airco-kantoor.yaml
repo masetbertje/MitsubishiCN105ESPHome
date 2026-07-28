@@ -1,0 +1,7 @@
+# Airco kantoor — M5Stack Atom S3 Lite op CN105 (MSZ-HR35VF-familie)
+substitutions:
+  name: "airco-kantoor"
+  friendly_name: "Airco kantoor"
+  clim_name: "Airco kantoor"
+
+<<: !include common.yaml

@@ -1,7 +1,0 @@
-# Airco unit 5 — M5Stack Atom S3 Lite op CN105 (MSZ-HR35VF-familie)
-substitutions:
-  name: "airco-unit5"
-  friendly_name: "Airco unit 5"
-  clim_name: "Airco unit 5"
-
-<<: !include common.yaml
